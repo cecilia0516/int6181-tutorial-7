@@ -1,6 +1,7 @@
 name: test
 on:
   pull_request:
+    branches: [ main ]
 
 jobs:
   test:
@@ -8,9 +9,11 @@ jobs:
     steps:
       - name: Checkout Your Code
         uses: actions/checkout@v4
+
       - name: Set Up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Run teacher tests
         run: python -m unittest discover
